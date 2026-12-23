@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a0710">
+    <title>Happy Birthday, My Lady Don ♥</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat&family=Familjen+Grotesk:wght@400;700&family=Gloock&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E💘%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="eyebrow">✦ A little universe, just for you ✦</div>
+                <h1>
+                    <span class="mask"><span>My Lady</span></span>
+                    <span class="mask"><span><em>Don.</em></span></span>
+                </h1>
+                <p class="hero-subtitle">Somewhere between a thousand stars, I found you. ♡</p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="shootBtn">♥ Shoot the arrow</button>
+                </div>
+
+                <div id="birthdayMessage">
+                    Happy Birthday, My Lady Don ♥
+                    <small>You make my universe beautiful.</small>
+                </div>
+
+                <div class="hero-actions" id="afterActions" hidden>
+                    <button class="btn btn-primary" id="readBtn">Read your letter ↓</button>
+                    <button class="btn btn-secondary" id="againBtn">↻ Shoot again</button>
+                </div>
+            </div>
+
+            <div class="art-area">
+                <svg id="scene" viewBox="0 0 540 540" role="img"
+                    aria-label="A golden bow shoots an arrow into a glowing heart, which grows into a heart-leaf tree.">
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff9aaf" />
+                            <stop offset="50%" stop-color="#ff4d6d" />
+                            <stop offset="100%" stop-color="#a41449" />
+                        </linearGradient>
+                        <radialGradient id="glow">
+                            <stop offset="0%" stop-color="#ff4d6d" stop-opacity=".4" />
+                            <stop offset="100%" stop-color="#ff4d6d" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Ground -->
+                    <path d="M35 470 Q270 455 510 470" stroke="#f6c17766" fill="none" />
+
+                    <g id="bowGroup">
+                        <path d="M145 95 Q20 235 145 375" stroke="#f6c177" stroke-width="10" stroke-linecap="round"
+                            fill="none" />
+                        <path d="M145 95 Q220 235 145 375" stroke="#f6c177" stroke-width="2" fill="none" opacity=".5" />
+                        <path id="bowString" d="M145 95 L145 375" />
+                        <path d="M145 95 L157 112 M145 375 L157 358" stroke="#fff4ec" stroke-width="3" />
+                        <g id="arrowGroup">
+                            <path d="M145 235 L260 235" stroke="#f6c177" stroke-width="4" stroke-linecap="round" />
+                            <path d="M260 235 L244 226 L248 235 L244 244 Z" fill="#f6c177" />
+                            <path d="M150 235 L161 226 M150 235 L161 244" stroke="#ff4d6d" stroke-width="3" />
+                        </g>
+                    </g>
+
+                    <g id="heartGroup" class="floating-heart">
+                        <circle cx="395" cy="210" r="105" fill="url(#glow)" />
+                        <path id="heartShape"
+                            d="M395 278 C365 250 310 215 310 170 C310 120 375 105 395 155 C415 105 480 120 480 170 C480 215 425 250 395 278Z"
+                            fill="url(#heartGradient)" />
+                        <path d="M355 155 Q365 130 385 145" stroke="#fff4ec" stroke-width="5" stroke-linecap="round"
+                            fill="none" opacity=".7" />
+                        <g id="stuckArrow" opacity="0">
+                            <path d="M355 190 L420 190" stroke="#f6c177" stroke-width="4" />
+                            <path d="M420 190 L410 184 L412 190 L410 196Z" fill="#f6c177" />
+                        </g>
+                    </g>
+
+                    <g id="treeGroup">
+                        <path id="trunk" d="M395 455 Q380 420 395 380 Q390 345 395 300" />
+                        <path id="branches"
+                            d="M395 395 Q345 360 315 310 M395 395 Q445 360 475 310 M395 365 Q360 320 350 280 M395 365 Q430 320 440 280 M395 340 Q395 290 395 255" />
+                        <g id="leaves"></g>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+        <div class="section-label">✦ A letter from my heart ✦</div>
+        <h2 class="section-heading">Happy Birthday,<br><span>My Lady Don.</span></h2>
+
+        <div class="letter-card" id="letterCard">
+            <div class="for-you">FOR YOU ♥</div>
+            <div class="letter-date">A LITTLE NOTE, JUST FOR YOU</div>
+            <h3>Dear My Lady Don,</h3>
+            <p class="letter-text"><span id="typedText">A little birthday wish, wrapped in love...</span><span
+                    class="cursor" id="cursor"></span></p>
+            <div class="signature" id="signature"></div>
+        </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Happy Birthday ♥ My Lady Don ♥</span>
+            <span class="outline">Happy Birthday ♥ My Lady Don ♥</span>
+            <span>Happy Birthday ♥ My Lady Don ♥</span>
+            <span class="outline">Happy Birthday ♥ My Lady Don ♥</span>
+        </div>
+    </div>
+
+    <section class="gallery-section">
+        <div class="gallery-header">
+            <div class="section-label">✦ Little pieces of forever ✦</div>
+            <h2 class="section-heading">Little <span>us moments.</span></h2>
+            <p>Every little memory deserves a place in the stars.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <div id="lightbox">
+        <button class="close" id="closeBtn" aria-label="Close photo">×</button>
+        <img alt="Memory" id="lightboxImage">
+    </div>
+
+<audio id="song" preload="auto" loop>
+    <source src="photos/song/zulfein.mpeg" type="audio/mpeg">
+</audio>
+
+    <footer>Made with love, just for you ♥</footer>
+</body>
+
+</html>
