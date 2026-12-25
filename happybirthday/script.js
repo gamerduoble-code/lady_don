@@ -17,23 +17,23 @@ You deserve all the love in the world.`;
 const SIGNATURE = "- Nasir & sahil ♥";
 
 const PHOTOS = [
-    //    "photos/myladydon1.jpeg",
-    //    "photos/mylady2.jpeg",
-    //    "photos/mylady1.jpeg",
-    //    "photos/myladydon2.jpeg",
-    //    "photos/myladydon9.jpeg",
-    //    "photos/myladydon4.jpeg",
-    //    "photos/mylady3.jpeg",
-    //    "photos/myladydon5.jpeg",
-    //    "photos/myladydon6.jpeg",
-    //    "photos/myladydon7.jpeg",
-    //    "photos/myladydon8.jpeg",
-    //    "photos/myladydon3.jpeg",
-    //    "photos/myladydon10.jpeg",
-    //    "photos/myladydon11.jpeg",
-    //    "photos/myladydon12.jpeg",
-    //    "photos/the_my_lady_don.jpeg",
-    //    "photos/myladydon13.jpeg"
+        "photos/myladydon1.jpeg",
+        "photos/mylady2.jpeg",
+        "photos/mylady1.jpeg",
+        "photos/myladydon2.jpeg",
+        "photos/myladydon9.jpeg",
+        "photos/myladydon4.jpeg",
+        "photos/mylady3.jpeg",
+        "photos/myladydon5.jpeg",
+        "photos/myladydon6.jpeg",
+        "photos/myladydon7.jpeg",
+        "photos/myladydon8.jpeg",
+        "photos/myladydon3.jpeg",
+        "photos/myladydon10.jpeg",
+        "photos/myladydon11.jpeg",
+        "photos/myladydon12.jpeg",
+        "photos/the_my_lady_don.jpeg",
+        "photos/myladydon13.jpeg"
 ];
 
 const HEARTS = ["❤️", "💖", "💗", "💕", "💘", "💓", "💞"];
